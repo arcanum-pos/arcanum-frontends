@@ -1,5 +1,6 @@
 import { EntranceScreen } from '@/shared/entrance-screen'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { apiErrorMessage } from '@/shared/api-errors'
@@ -85,6 +86,10 @@ export default function App() {
   // The person chosen on this screen (staff), and a ticket being passed on.
   const staff = useChosenStaff(device?.orgId)
   const [passing, setPassing] = useState<Ticket | null>(null)
+  // A new version of the screens (shared/reload-when-idle): after a minute
+  // untouched, not mid-tap. The tickets come back from the backend, the
+  // filters from this device's storage. Also the pickup and entrance views.
+  useReloadWhenIdle(busy !== null || passing !== null, 60_000)
   // Re-renders the "x min ago" once a minute — a local clock, no server calls.
   const [, setNow] = useState(Date.now())
   const loadTimer = useRef<ReturnType<typeof setTimeout> | null>(null)

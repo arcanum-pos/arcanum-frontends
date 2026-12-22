@@ -7,6 +7,7 @@ import { CashUp, MovementDialog, OpenRegister, RegisterOverview, useShiftTexts }
 import { chosenStaff, listStaff, staffHeaders } from '@/shared/staff'
 import { StaffButton } from '@/shared/staff-picker'
 import { useEffect, useRef, useState } from 'react'
+import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import kabouterLogo from '@/shared/assets/kabouter.png'
@@ -210,6 +211,10 @@ export default function App() {
   // it to reload (a tabs_changed push, Vernieuwen).
   const [view, setView] = useState<'kassa' | 'overview'>('kassa')
   const [tabsSignal, setTabsSignal] = useState(0)
+  // A new version of the screens (shared/reload-when-idle): reloaded onto
+  // it only with nothing in hand - no unsent lines, no payment on the way,
+  // no split being picked, no fooi typed - and untouched for two minutes.
+  useReloadWhenIdle(Object.values(drafts).some((lines) => lines.length > 0) || current !== null || manualStatus !== null || busy || itemMode !== null || tipInput !== '')
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   // The tabs named by tabs_changed pushes waiting for that sync ('*': unknown).
   const pushedTabsRef = useRef<string[]>([])

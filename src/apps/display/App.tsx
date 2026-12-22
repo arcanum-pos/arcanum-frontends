@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { cn } from 'cn'
 import { QRCodeSVG } from 'qrcode.react'
 import { customerBill, itemsPerCategory, mergeCustomerLines, readCustomerOrder, type CategoryCount, type CustomerOrder } from '@/shared/customer-order'
@@ -77,6 +78,10 @@ export default function App() {
   const [brandOrg, setBrandOrg] = useState<string | null>(null)
   const [brandEvent, setBrandEvent] = useState<string | null>(null)
   const [branding, setBranding] = useState<Branding>(NO_BRANDING)
+  // A new version of the screens (shared/reload-when-idle): not while a
+  // payment is shown; otherwise after a minute untouched (the order being
+  // entered comes back from the backend, fetchEntering).
+  useReloadWhenIdle(payment !== null, 60_000)
 
   function showEntering(order: CustomerOrder | null, seq: unknown) {
     if (typeof seq !== 'number' || seq <= enteringSeqRef.current) return

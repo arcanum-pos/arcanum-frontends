@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { Check, Copy, Minus, Plus, Share2, ShoppingBag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { apiErrorMessage } from '@/shared/api-errors'
@@ -176,6 +177,11 @@ function SelfOrder({ code }: { code: string }) {
   const [round, setRound] = useState(false)
   // Who opens a tab (a mode that asks it): name, and a mobile number or e-mail.
   const [contact, setContact] = useState({ name: '', phone: '', email: '' })
+  // A new version of the screens (shared/reload-when-idle): only on the
+  // menu with an empty cart (a self-order kiosk), after two minutes
+  // untouched - never mid-order, and never on the follow page (its sound
+  // and notifications wait for the order to be ready).
+  useReloadWhenIdle(step !== 0 || placing || round || Object.values(cart).some((n) => n > 0))
 
   useEffect(() => {
     call<Menu>(`/api/public/self-order/${encodeURIComponent(code)}`)

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { ArrowLeft, CreditCard, Minus, Plus, QrCode, Smartphone, Wallet } from 'lucide-react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -66,6 +67,10 @@ export default function App() {
   const [tapNotice, setTapNotice] = useState<{ status: 'pending' | 'succeeded' | 'failed'; text: string | null } | null>(null)
   // This window as the entrance screen (opened from here: ?view=ingang).
   const [entrance] = useState(() => new URLSearchParams(window.location.search).get('view') === 'ingang')
+  // A new version of the screens (shared/reload-when-idle): never with a
+  // table open (a round being put together, a payment); back on the list,
+  // after two minutes untouched.
+  useReloadWhenIdle(openId !== null)
   const subscribe = useCallback((onChange: () => void) => (orgId ? connectLive(orgId, onChange) : () => {}), [orgId])
   // A clock for "seated for x min", without fetching.
   const [now, setNow] = useState(Date.now())

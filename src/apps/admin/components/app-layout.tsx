@@ -10,6 +10,7 @@ import { DemoBanner } from './demo-banner'
 import { FirstOrganization } from './first-organization'
 import { NoMembership } from './no-membership'
 import { ImportBanner } from './import-banner'
+import { NewVersionBanner } from '@/shared/reload-when-idle'
 import { AppBrand } from '@/shared/app-brand'
 import { useNeedsFirstOrganization, useNoMembership } from '../lib/first-organization'
 import { OrgProvider, useOrg } from '../lib/org-context'
@@ -34,6 +35,8 @@ function MainContent() {
   if (replica && /^(\/console)?\/(dashboard)?$/.test(pathname)) return <Navigate to={REPLICA_HOME} />
   return (
     <>
+      {/* Never reloaded automatically: a word and a button (shared/reload-when-idle). */}
+      <NewVersionBanner />
       <DemoBanner />
       <ImportBanner />
       <BackupBanner replica={replica} />

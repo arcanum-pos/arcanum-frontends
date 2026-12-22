@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
+import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { apiErrorMessage } from '@/shared/api-errors'
@@ -160,6 +161,9 @@ function PairedPhone({ terminal }: { terminal: Terminal }) {
   // Why it can't load: this phone isn't known (any more), or a passing error.
   const [problem, setProblem] = useState<{ unpaired: boolean; message: string } | null>(null)
   const path = `/api/organizations/${encodeURIComponent(terminal.orgId)}/devices/${encodeURIComponent(terminal.terminalId)}`
+  // A new version of the screens (shared/reload-when-idle): a paired phone
+  // waits for days; not while a payment is up, else after two minutes untouched.
+  useReloadWhenIdle(!!state?.charge)
 
   const refresh = useCallback(() => {
     call<TapState>(`${path}/tap`)
