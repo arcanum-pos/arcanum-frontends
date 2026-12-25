@@ -1,4 +1,4 @@
-# tresjr-frontends — every screen, self-hosted (SELF_HOSTING.md): the built
+# arcanum-frontends — every screen, self-hosted (SELF_HOSTING.md): the built
 # screens (dist/) and the small server that adds their security policy
 # (worker/node.ts, the same app as the Cloudflare Worker).
 # The bundle is plain JavaScript: built once, on the build machine's own
@@ -17,7 +17,7 @@ RUN npm run build && npm run build:node
 FROM gcr.io/distroless/nodejs24-debian13@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
 LABEL org.opencontainers.image.source="https://github.com/arcanum-pos/arcanum-frontends" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.description="tresjr frontends — every screen"
+      org.opencontainers.image.description="arcanum frontends — every screen"
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080 DIST=/app/dist
 COPY --from=build /src/dist ./dist
