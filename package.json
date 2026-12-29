@@ -25,7 +25,7 @@
     "@fontsource/montserrat": "^5.3.1",
     "@hono/node-server": "^2.1.13",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router": "^1.172.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "hono": "^5.0.6",
